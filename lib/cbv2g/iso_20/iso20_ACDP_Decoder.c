@@ -104,7 +104,10 @@ static int decode_iso20_acdp_TransformType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 1;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 1;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -752,7 +755,10 @@ static int decode_iso20_acdp_DigestMethodType(exi_bitstream_t* stream, struct is
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 16;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 16;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -954,7 +960,10 @@ static int decode_iso20_acdp_CanonicalizationMethodType(exi_bitstream_t* stream,
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 20;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 20;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1066,7 +1075,10 @@ static int decode_iso20_acdp_SignatureMethodType(exi_bitstream_t* stream, struct
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 22;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 22;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1315,8 +1327,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Id_isUsed = 1u;
-                    grammar_id = 26;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Id_isUsed = 1u;
+                        grammar_id = 26;
+                    }
                     break;
                 case 1:
                     // Event: START (Type, anyURI (anyURI)); next=27
@@ -1336,8 +1351,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Type_isUsed = 1u;
-                    grammar_id = 27;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Type_isUsed = 1u;
+                        grammar_id = 27;
+                    }
                     break;
                 case 2:
                     // Event: START (URI, anyURI (anyURI)); next=28
@@ -1357,8 +1375,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 28;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 28;
+                    }
                     break;
                 case 3:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=29
@@ -1410,8 +1431,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Type_isUsed = 1u;
-                    grammar_id = 27;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Type_isUsed = 1u;
+                        grammar_id = 27;
+                    }
                     break;
                 case 1:
                     // Event: START (URI, anyURI (anyURI)); next=28
@@ -1431,8 +1455,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 28;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 28;
+                    }
                     break;
                 case 2:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=29
@@ -1484,8 +1511,11 @@ static int decode_iso20_acdp_ReferenceType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 28;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 28;
+                    }
                     break;
                 case 1:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=29
@@ -1659,8 +1689,11 @@ static int decode_iso20_acdp_RetrievalMethodType(exi_bitstream_t* stream, struct
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->Type_isUsed = 1u;
-                    grammar_id = 32;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->Type_isUsed = 1u;
+                        grammar_id = 32;
+                    }
                     break;
                 case 1:
                     // Event: START (URI, anyURI (anyURI)); next=33
@@ -1680,8 +1713,11 @@ static int decode_iso20_acdp_RetrievalMethodType(exi_bitstream_t* stream, struct
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->URI_isUsed = 1u;
-                    grammar_id = 33;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->URI_isUsed = 1u;
+                        grammar_id = 33;
+                    }
                     break;
                 case 2:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=2
@@ -1729,8 +1765,11 @@ static int decode_iso20_acdp_RetrievalMethodType(exi_bitstream_t* stream, struct
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->URI_isUsed = 1u;
-                    grammar_id = 33;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->URI_isUsed = 1u;
+                        grammar_id = 33;
+                    }
                     break;
                 case 1:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=2
@@ -2326,8 +2365,11 @@ static int decode_iso20_acdp_SignedInfoType(exi_bitstream_t* stream, struct iso2
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignedInfoType->Id_isUsed = 1u;
-                    grammar_id = 43;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignedInfoType->Id_isUsed = 1u;
+                        grammar_id = 43;
+                    }
                     break;
                 case 1:
                     // Event: START (CanonicalizationMethod, CanonicalizationMethodType (CanonicalizationMethodType)); next=44
@@ -2400,7 +2442,11 @@ static int decode_iso20_acdp_SignedInfoType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SignedInfoType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SignedInfoType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -2427,7 +2473,11 @@ static int decode_iso20_acdp_SignedInfoType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SignedInfoType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SignedInfoType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -2518,8 +2568,11 @@ static int decode_iso20_acdp_SignatureValueType(exi_bitstream_t* stream, struct 
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignatureValueType->Id_isUsed = 1u;
-                    grammar_id = 48;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignatureValueType->Id_isUsed = 1u;
+                        grammar_id = 48;
+                    }
                     break;
                 case 1:
                     // Event: START (CONTENT, SignatureValueType (base64Binary)); next=2
@@ -2637,8 +2690,11 @@ static int decode_iso20_acdp_KeyInfoType(exi_bitstream_t* stream, struct iso20_a
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    KeyInfoType->Id_isUsed = 1u;
-                    grammar_id = 50;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        KeyInfoType->Id_isUsed = 1u;
+                        grammar_id = 50;
+                    }
                     break;
                 case 1:
                     // Event: START (KeyName, string (string)); next=2
@@ -3050,8 +3106,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Encoding_isUsed = 1u;
-                    grammar_id = 52;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Encoding_isUsed = 1u;
+                        grammar_id = 52;
+                    }
                     break;
                 case 1:
                     // Event: START (Id, ID (NCName)); next=53
@@ -3071,8 +3130,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Id_isUsed = 1u;
-                    grammar_id = 53;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Id_isUsed = 1u;
+                        grammar_id = 53;
+                    }
                     break;
                 case 2:
                     // Event: START (MimeType, string (string)); next=54
@@ -3092,8 +3154,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 54;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 54;
+                    }
                     break;
                 case 3:
                     // Event: START (ANY, anyType (base64Binary)); next=2
@@ -3146,8 +3211,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Id_isUsed = 1u;
-                    grammar_id = 53;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Id_isUsed = 1u;
+                        grammar_id = 53;
+                    }
                     break;
                 case 1:
                     // Event: START (MimeType, string (string)); next=54
@@ -3167,8 +3235,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 54;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 54;
+                    }
                     break;
                 case 2:
                     // Event: START (ANY, anyType (base64Binary)); next=2
@@ -3221,8 +3292,11 @@ static int decode_iso20_acdp_ObjectType(exi_bitstream_t* stream, struct iso20_ac
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 54;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 54;
+                    }
                     break;
                 case 1:
                     // Event: START (ANY, anyType (base64Binary)); next=2
@@ -3354,8 +3428,11 @@ static int decode_iso20_acdp_SignatureType(exi_bitstream_t* stream, struct iso20
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignatureType->Id_isUsed = 1u;
-                    grammar_id = 56;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignatureType->Id_isUsed = 1u;
+                        grammar_id = 56;
+                    }
                     break;
                 case 1:
                     // Event: START (SignedInfo, SignedInfoType (SignedInfoType)); next=57
@@ -3841,8 +3918,11 @@ static int decode_iso20_acdp_SignaturePropertyType(exi_bitstream_t* stream, stru
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignaturePropertyType->Id_isUsed = 1u;
-                    grammar_id = 68;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignaturePropertyType->Id_isUsed = 1u;
+                        grammar_id = 68;
+                    }
                     break;
                 case 1:
                     // Event: START (Target, anyURI (anyURI)); next=69
@@ -3862,7 +3942,10 @@ static int decode_iso20_acdp_SignaturePropertyType(exi_bitstream_t* stream, stru
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 69;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 69;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -3895,7 +3978,10 @@ static int decode_iso20_acdp_SignaturePropertyType(exi_bitstream_t* stream, stru
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 69;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 69;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -6725,15 +6811,22 @@ static int decode_iso20_acdp_ManifestType(exi_bitstream_t* stream, struct iso20_
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ManifestType->Id_isUsed = 1u;
-                    grammar_id = 112;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ManifestType->Id_isUsed = 1u;
+                        grammar_id = 112;
+                    }
                     break;
                 case 1:
                     // Event: START (Reference, ReferenceType (ReferenceType)); next=111
                     // decode: element array
                     if (ManifestType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ManifestType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -6760,7 +6853,11 @@ static int decode_iso20_acdp_ManifestType(exi_bitstream_t* stream, struct iso20_
                     // decode: element array
                     if (ManifestType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ManifestType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -6792,7 +6889,11 @@ static int decode_iso20_acdp_ManifestType(exi_bitstream_t* stream, struct iso20_
                     // decode: element array
                     if (ManifestType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ManifestType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -6819,7 +6920,11 @@ static int decode_iso20_acdp_ManifestType(exi_bitstream_t* stream, struct iso20_
                     // decode: element array
                     if (ManifestType->Reference.arrayLen < iso20_acdp_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen++]);
+                        error = decode_iso20_acdp_ReferenceType(stream, &ManifestType->Reference.array[ManifestType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ManifestType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -6910,8 +7015,11 @@ static int decode_iso20_acdp_SignaturePropertiesType(exi_bitstream_t* stream, st
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignaturePropertiesType->Id_isUsed = 1u;
-                    grammar_id = 116;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignaturePropertiesType->Id_isUsed = 1u;
+                        grammar_id = 116;
+                    }
                     break;
                 case 1:
                     // Event: START (SignatureProperty, SignaturePropertyType (SignaturePropertyType)); next=115

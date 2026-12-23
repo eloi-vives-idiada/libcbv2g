@@ -353,7 +353,10 @@ static int decode_iso2_TransformType(exi_bitstream_t* stream, struct iso2_Transf
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 6;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 6;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1116,7 +1119,10 @@ static int decode_iso2_DigestMethodType(exi_bitstream_t* stream, struct iso2_Dig
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 21;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 21;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1318,7 +1324,10 @@ static int decode_iso2_CanonicalizationMethodType(exi_bitstream_t* stream, struc
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 25;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 25;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1430,7 +1439,10 @@ static int decode_iso2_SignatureMethodType(exi_bitstream_t* stream, struct iso2_
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 27;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 27;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -1679,8 +1691,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Id_isUsed = 1u;
-                    grammar_id = 31;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Id_isUsed = 1u;
+                        grammar_id = 31;
+                    }
                     break;
                 case 1:
                     // Event: START (Type, anyURI (anyURI)); next=32
@@ -1700,8 +1715,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Type_isUsed = 1u;
-                    grammar_id = 32;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Type_isUsed = 1u;
+                        grammar_id = 32;
+                    }
                     break;
                 case 2:
                     // Event: START (URI, anyURI (anyURI)); next=33
@@ -1721,8 +1739,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 33;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 33;
+                    }
                     break;
                 case 3:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=34
@@ -1774,8 +1795,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->Type_isUsed = 1u;
-                    grammar_id = 32;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->Type_isUsed = 1u;
+                        grammar_id = 32;
+                    }
                     break;
                 case 1:
                     // Event: START (URI, anyURI (anyURI)); next=33
@@ -1795,8 +1819,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 33;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 33;
+                    }
                     break;
                 case 2:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=34
@@ -1848,8 +1875,11 @@ static int decode_iso2_ReferenceType(exi_bitstream_t* stream, struct iso2_Refere
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ReferenceType->URI_isUsed = 1u;
-                    grammar_id = 33;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ReferenceType->URI_isUsed = 1u;
+                        grammar_id = 33;
+                    }
                     break;
                 case 1:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=34
@@ -2023,8 +2053,11 @@ static int decode_iso2_RetrievalMethodType(exi_bitstream_t* stream, struct iso2_
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->Type_isUsed = 1u;
-                    grammar_id = 37;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->Type_isUsed = 1u;
+                        grammar_id = 37;
+                    }
                     break;
                 case 1:
                     // Event: START (URI, anyURI (anyURI)); next=38
@@ -2044,8 +2077,11 @@ static int decode_iso2_RetrievalMethodType(exi_bitstream_t* stream, struct iso2_
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->URI_isUsed = 1u;
-                    grammar_id = 38;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->URI_isUsed = 1u;
+                        grammar_id = 38;
+                    }
                     break;
                 case 2:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=3
@@ -2093,8 +2129,11 @@ static int decode_iso2_RetrievalMethodType(exi_bitstream_t* stream, struct iso2_
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    RetrievalMethodType->URI_isUsed = 1u;
-                    grammar_id = 38;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        RetrievalMethodType->URI_isUsed = 1u;
+                        grammar_id = 38;
+                    }
                     break;
                 case 1:
                     // Event: START (Transforms, TransformsType (TransformsType)); next=3
@@ -2690,8 +2729,11 @@ static int decode_iso2_SignedInfoType(exi_bitstream_t* stream, struct iso2_Signe
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignedInfoType->Id_isUsed = 1u;
-                    grammar_id = 48;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignedInfoType->Id_isUsed = 1u;
+                        grammar_id = 48;
+                    }
                     break;
                 case 1:
                     // Event: START (CanonicalizationMethod, CanonicalizationMethodType (CanonicalizationMethodType)); next=49
@@ -2764,7 +2806,11 @@ static int decode_iso2_SignedInfoType(exi_bitstream_t* stream, struct iso2_Signe
                     // decode: element array
                     if (SignedInfoType->Reference.arrayLen < iso2_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen++]);
+                        error = decode_iso2_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SignedInfoType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -2791,7 +2837,11 @@ static int decode_iso2_SignedInfoType(exi_bitstream_t* stream, struct iso2_Signe
                     // decode: element array
                     if (SignedInfoType->Reference.arrayLen < iso2_ReferenceType_4_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen++]);
+                        error = decode_iso2_ReferenceType(stream, &SignedInfoType->Reference.array[SignedInfoType->Reference.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SignedInfoType->Reference.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -3532,8 +3582,11 @@ static int decode_iso2_SignatureValueType(exi_bitstream_t* stream, struct iso2_S
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignatureValueType->Id_isUsed = 1u;
-                    grammar_id = 63;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignatureValueType->Id_isUsed = 1u;
+                        grammar_id = 63;
+                    }
                     break;
                 case 1:
                     // Event: START (CONTENT, SignatureValueType (base64Binary)); next=3
@@ -3946,7 +3999,11 @@ static int decode_iso2_ConsumptionCostType(exi_bitstream_t* stream, struct iso2_
                     // decode: element array
                     if (ConsumptionCostType->Cost.arrayLen < iso2_CostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_CostType(stream, &ConsumptionCostType->Cost.array[ConsumptionCostType->Cost.arrayLen++]);
+                        error = decode_iso2_CostType(stream, &ConsumptionCostType->Cost.array[ConsumptionCostType->Cost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ConsumptionCostType->Cost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -3973,7 +4030,11 @@ static int decode_iso2_ConsumptionCostType(exi_bitstream_t* stream, struct iso2_
                     // decode: element array
                     if (ConsumptionCostType->Cost.arrayLen < iso2_CostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_CostType(stream, &ConsumptionCostType->Cost.array[ConsumptionCostType->Cost.arrayLen++]);
+                        error = decode_iso2_CostType(stream, &ConsumptionCostType->Cost.array[ConsumptionCostType->Cost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ConsumptionCostType->Cost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4234,7 +4295,11 @@ static int decode_iso2_SalesTariffEntryType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SalesTariffEntryType->ConsumptionCost.arrayLen < iso2_ConsumptionCostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen++]);
+                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffEntryType->ConsumptionCost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4266,7 +4331,11 @@ static int decode_iso2_SalesTariffEntryType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SalesTariffEntryType->ConsumptionCost.arrayLen < iso2_ConsumptionCostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen++]);
+                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffEntryType->ConsumptionCost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4280,7 +4349,7 @@ static int decode_iso2_SalesTariffEntryType(exi_bitstream_t* stream, struct iso2
                     }
                     else
                     {
-                        grammar_id = 77;
+                        grammar_id = 3;
                     }
                     break;
                 case 1:
@@ -4306,7 +4375,11 @@ static int decode_iso2_SalesTariffEntryType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SalesTariffEntryType->ConsumptionCost.arrayLen < iso2_ConsumptionCostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen++]);
+                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffEntryType->ConsumptionCost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4338,7 +4411,11 @@ static int decode_iso2_SalesTariffEntryType(exi_bitstream_t* stream, struct iso2
                     // decode: element array
                     if (SalesTariffEntryType->ConsumptionCost.arrayLen < iso2_ConsumptionCostType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen++]);
+                        error = decode_iso2_ConsumptionCostType(stream, &SalesTariffEntryType->ConsumptionCost.array[SalesTariffEntryType->ConsumptionCost.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffEntryType->ConsumptionCost.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4424,7 +4501,11 @@ static int decode_iso2_PMaxScheduleType(exi_bitstream_t* stream, struct iso2_PMa
                     // decode: element array
                     if (PMaxScheduleType->PMaxScheduleEntry.arrayLen < iso2_PMaxScheduleEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_PMaxScheduleEntryType(stream, &PMaxScheduleType->PMaxScheduleEntry.array[PMaxScheduleType->PMaxScheduleEntry.arrayLen++]);
+                        error = decode_iso2_PMaxScheduleEntryType(stream, &PMaxScheduleType->PMaxScheduleEntry.array[PMaxScheduleType->PMaxScheduleEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            PMaxScheduleType->PMaxScheduleEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4451,7 +4532,11 @@ static int decode_iso2_PMaxScheduleType(exi_bitstream_t* stream, struct iso2_PMa
                     // decode: element array
                     if (PMaxScheduleType->PMaxScheduleEntry.arrayLen < iso2_PMaxScheduleEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_PMaxScheduleEntryType(stream, &PMaxScheduleType->PMaxScheduleEntry.array[PMaxScheduleType->PMaxScheduleEntry.arrayLen++]);
+                        error = decode_iso2_PMaxScheduleEntryType(stream, &PMaxScheduleType->PMaxScheduleEntry.array[PMaxScheduleType->PMaxScheduleEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            PMaxScheduleType->PMaxScheduleEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -4550,7 +4635,10 @@ static int decode_iso2_ParameterType(exi_bitstream_t* stream, struct iso2_Parame
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 82;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 82;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -4805,8 +4893,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SalesTariffType->Id_isUsed = 1u;
-                    grammar_id = 84;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SalesTariffType->Id_isUsed = 1u;
+                        grammar_id = 84;
+                    }
                     break;
                 case 1:
                     // Event: START (SalesTariffID, SAIDType (unsignedByte)); next=85
@@ -5012,7 +5103,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5039,7 +5134,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5053,7 +5152,7 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     }
                     else
                     {
-                        grammar_id = 87;
+                        grammar_id = 3;
                     }
                     break;
                 case 1:
@@ -5120,7 +5219,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5147,7 +5250,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5161,7 +5268,7 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     }
                     else
                     {
-                        grammar_id = 89;
+                        grammar_id = 3;
                     }
                     break;
                 case 1:
@@ -5187,7 +5294,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5214,7 +5325,11 @@ static int decode_iso2_SalesTariffType(exi_bitstream_t* stream, struct iso2_Sale
                     // decode: element array
                     if (SalesTariffType->SalesTariffEntry.arrayLen < iso2_SalesTariffEntryType_12_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen++]);
+                        error = decode_iso2_SalesTariffEntryType(stream, &SalesTariffType->SalesTariffEntry.array[SalesTariffType->SalesTariffEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SalesTariffType->SalesTariffEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5622,7 +5737,11 @@ static int decode_iso2_ParameterSetType(exi_bitstream_t* stream, struct iso2_Par
                     // decode: element array
                     if (ParameterSetType->Parameter.arrayLen < iso2_ParameterType_16_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ParameterType(stream, &ParameterSetType->Parameter.array[ParameterSetType->Parameter.arrayLen++]);
+                        error = decode_iso2_ParameterType(stream, &ParameterSetType->Parameter.array[ParameterSetType->Parameter.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ParameterSetType->Parameter.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5649,7 +5768,11 @@ static int decode_iso2_ParameterSetType(exi_bitstream_t* stream, struct iso2_Par
                     // decode: element array
                     if (ParameterSetType->Parameter.arrayLen < iso2_ParameterType_16_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ParameterType(stream, &ParameterSetType->Parameter.array[ParameterSetType->Parameter.arrayLen++]);
+                        error = decode_iso2_ParameterType(stream, &ParameterSetType->Parameter.array[ParameterSetType->Parameter.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ParameterSetType->Parameter.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -5748,8 +5871,11 @@ static int decode_iso2_KeyInfoType(exi_bitstream_t* stream, struct iso2_KeyInfoT
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    KeyInfoType->Id_isUsed = 1u;
-                    grammar_id = 101;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        KeyInfoType->Id_isUsed = 1u;
+                        grammar_id = 101;
+                    }
                     break;
                 case 1:
                     // Event: START (KeyName, string (string)); next=3
@@ -6161,8 +6287,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Encoding_isUsed = 1u;
-                    grammar_id = 103;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Encoding_isUsed = 1u;
+                        grammar_id = 103;
+                    }
                     break;
                 case 1:
                     // Event: START (Id, ID (NCName)); next=104
@@ -6182,8 +6311,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Id_isUsed = 1u;
-                    grammar_id = 104;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Id_isUsed = 1u;
+                        grammar_id = 104;
+                    }
                     break;
                 case 2:
                     // Event: START (MimeType, string (string)); next=105
@@ -6203,8 +6335,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 105;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 105;
+                    }
                     break;
                 case 3:
                     // Event: START (ANY, anyType (base64Binary)); next=3
@@ -6257,8 +6392,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->Id_isUsed = 1u;
-                    grammar_id = 104;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->Id_isUsed = 1u;
+                        grammar_id = 104;
+                    }
                     break;
                 case 1:
                     // Event: START (MimeType, string (string)); next=105
@@ -6278,8 +6416,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 105;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 105;
+                    }
                     break;
                 case 2:
                     // Event: START (ANY, anyType (base64Binary)); next=3
@@ -6332,8 +6473,11 @@ static int decode_iso2_ObjectType(exi_bitstream_t* stream, struct iso2_ObjectTyp
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    ObjectType->MimeType_isUsed = 1u;
-                    grammar_id = 105;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        ObjectType->MimeType_isUsed = 1u;
+                        grammar_id = 105;
+                    }
                     break;
                 case 1:
                     // Event: START (ANY, anyType (base64Binary)); next=3
@@ -7282,7 +7426,11 @@ static int decode_iso2_ListOfRootCertificateIDsType(exi_bitstream_t* stream, str
                     // decode: element array
                     if (ListOfRootCertificateIDsType->RootCertificateID.arrayLen < iso2_X509IssuerSerialType_5_ARRAY_SIZE)
                     {
-                        error = decode_iso2_X509IssuerSerialType(stream, &ListOfRootCertificateIDsType->RootCertificateID.array[ListOfRootCertificateIDsType->RootCertificateID.arrayLen++]);
+                        error = decode_iso2_X509IssuerSerialType(stream, &ListOfRootCertificateIDsType->RootCertificateID.array[ListOfRootCertificateIDsType->RootCertificateID.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ListOfRootCertificateIDsType->RootCertificateID.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -7309,7 +7457,11 @@ static int decode_iso2_ListOfRootCertificateIDsType(exi_bitstream_t* stream, str
                     // decode: element array
                     if (ListOfRootCertificateIDsType->RootCertificateID.arrayLen < iso2_X509IssuerSerialType_5_ARRAY_SIZE)
                     {
-                        error = decode_iso2_X509IssuerSerialType(stream, &ListOfRootCertificateIDsType->RootCertificateID.array[ListOfRootCertificateIDsType->RootCertificateID.arrayLen++]);
+                        error = decode_iso2_X509IssuerSerialType(stream, &ListOfRootCertificateIDsType->RootCertificateID.array[ListOfRootCertificateIDsType->RootCertificateID.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ListOfRootCertificateIDsType->RootCertificateID.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -7408,8 +7560,11 @@ static int decode_iso2_CertificateChainType(exi_bitstream_t* stream, struct iso2
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    CertificateChainType->Id_isUsed = 1u;
-                    grammar_id = 120;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        CertificateChainType->Id_isUsed = 1u;
+                        grammar_id = 120;
+                    }
                     break;
                 case 1:
                     // Event: START (Certificate, certificateType (base64Binary)); next=121
@@ -7699,7 +7854,11 @@ static int decode_iso2_SelectedServiceListType(exi_bitstream_t* stream, struct i
                     // decode: element array
                     if (SelectedServiceListType->SelectedService.arrayLen < iso2_SelectedServiceType_16_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SelectedServiceType(stream, &SelectedServiceListType->SelectedService.array[SelectedServiceListType->SelectedService.arrayLen++]);
+                        error = decode_iso2_SelectedServiceType(stream, &SelectedServiceListType->SelectedService.array[SelectedServiceListType->SelectedService.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SelectedServiceListType->SelectedService.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -7726,7 +7885,11 @@ static int decode_iso2_SelectedServiceListType(exi_bitstream_t* stream, struct i
                     // decode: element array
                     if (SelectedServiceListType->SelectedService.arrayLen < iso2_SelectedServiceType_16_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SelectedServiceType(stream, &SelectedServiceListType->SelectedService.array[SelectedServiceListType->SelectedService.arrayLen++]);
+                        error = decode_iso2_SelectedServiceType(stream, &SelectedServiceListType->SelectedService.array[SelectedServiceListType->SelectedService.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SelectedServiceListType->SelectedService.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -7996,8 +8159,11 @@ static int decode_iso2_SignatureType(exi_bitstream_t* stream, struct iso2_Signat
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    SignatureType->Id_isUsed = 1u;
-                    grammar_id = 131;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        SignatureType->Id_isUsed = 1u;
+                        grammar_id = 131;
+                    }
                     break;
                 case 1:
                     // Event: START (SignedInfo, SignedInfoType (SignedInfoType)); next=132
@@ -9102,7 +9268,11 @@ static int decode_iso2_SAScheduleListType(exi_bitstream_t* stream, struct iso2_S
                     // decode: element array
                     if (SAScheduleListType->SAScheduleTuple.arrayLen < iso2_SAScheduleTupleType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SAScheduleTupleType(stream, &SAScheduleListType->SAScheduleTuple.array[SAScheduleListType->SAScheduleTuple.arrayLen++]);
+                        error = decode_iso2_SAScheduleTupleType(stream, &SAScheduleListType->SAScheduleTuple.array[SAScheduleListType->SAScheduleTuple.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SAScheduleListType->SAScheduleTuple.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9129,7 +9299,11 @@ static int decode_iso2_SAScheduleListType(exi_bitstream_t* stream, struct iso2_S
                     // decode: element array
                     if (SAScheduleListType->SAScheduleTuple.arrayLen < iso2_SAScheduleTupleType_3_ARRAY_SIZE)
                     {
-                        error = decode_iso2_SAScheduleTupleType(stream, &SAScheduleListType->SAScheduleTuple.array[SAScheduleListType->SAScheduleTuple.arrayLen++]);
+                        error = decode_iso2_SAScheduleTupleType(stream, &SAScheduleListType->SAScheduleTuple.array[SAScheduleListType->SAScheduleTuple.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            SAScheduleListType->SAScheduleTuple.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9215,7 +9389,11 @@ static int decode_iso2_ChargingProfileType(exi_bitstream_t* stream, struct iso2_
                     // decode: element array
                     if (ChargingProfileType->ProfileEntry.arrayLen < iso2_ProfileEntryType_24_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ProfileEntryType(stream, &ChargingProfileType->ProfileEntry.array[ChargingProfileType->ProfileEntry.arrayLen++]);
+                        error = decode_iso2_ProfileEntryType(stream, &ChargingProfileType->ProfileEntry.array[ChargingProfileType->ProfileEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ChargingProfileType->ProfileEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9242,7 +9420,11 @@ static int decode_iso2_ChargingProfileType(exi_bitstream_t* stream, struct iso2_
                     // decode: element array
                     if (ChargingProfileType->ProfileEntry.arrayLen < iso2_ProfileEntryType_24_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ProfileEntryType(stream, &ChargingProfileType->ProfileEntry.array[ChargingProfileType->ProfileEntry.arrayLen++]);
+                        error = decode_iso2_ProfileEntryType(stream, &ChargingProfileType->ProfileEntry.array[ChargingProfileType->ProfileEntry.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ChargingProfileType->ProfileEntry.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9328,7 +9510,11 @@ static int decode_iso2_ServiceParameterListType(exi_bitstream_t* stream, struct 
                     // decode: element array
                     if (ServiceParameterListType->ParameterSet.arrayLen < iso2_ParameterSetType_5_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ParameterSetType(stream, &ServiceParameterListType->ParameterSet.array[ServiceParameterListType->ParameterSet.arrayLen++]);
+                        error = decode_iso2_ParameterSetType(stream, &ServiceParameterListType->ParameterSet.array[ServiceParameterListType->ParameterSet.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ServiceParameterListType->ParameterSet.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9355,7 +9541,11 @@ static int decode_iso2_ServiceParameterListType(exi_bitstream_t* stream, struct 
                     // decode: element array
                     if (ServiceParameterListType->ParameterSet.arrayLen < iso2_ParameterSetType_5_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ParameterSetType(stream, &ServiceParameterListType->ParameterSet.array[ServiceParameterListType->ParameterSet.arrayLen++]);
+                        error = decode_iso2_ParameterSetType(stream, &ServiceParameterListType->ParameterSet.array[ServiceParameterListType->ParameterSet.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ServiceParameterListType->ParameterSet.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -9856,7 +10046,10 @@ static int decode_iso2_ContractSignatureEncryptedPrivateKeyType(exi_bitstream_t*
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 167;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 167;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -10573,7 +10766,11 @@ static int decode_iso2_ServiceListType(exi_bitstream_t* stream, struct iso2_Serv
                     // decode: element array
                     if (ServiceListType->Service.arrayLen < iso2_ServiceType_8_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ServiceType(stream, &ServiceListType->Service.array[ServiceListType->Service.arrayLen++]);
+                        error = decode_iso2_ServiceType(stream, &ServiceListType->Service.array[ServiceListType->Service.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ServiceListType->Service.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -10600,7 +10797,11 @@ static int decode_iso2_ServiceListType(exi_bitstream_t* stream, struct iso2_Serv
                     // decode: element array
                     if (ServiceListType->Service.arrayLen < iso2_ServiceType_8_ARRAY_SIZE)
                     {
-                        error = decode_iso2_ServiceType(stream, &ServiceListType->Service.array[ServiceListType->Service.arrayLen++]);
+                        error = decode_iso2_ServiceType(stream, &ServiceListType->Service.array[ServiceListType->Service.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            ServiceListType->Service.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -10699,7 +10900,10 @@ static int decode_iso2_DiffieHellmanPublickeyType(exi_bitstream_t* stream, struc
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 186;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 186;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -11084,7 +11288,10 @@ static int decode_iso2_EMAIDType(exi_bitstream_t* stream, struct iso2_EMAIDType*
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 193;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 193;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -11117,7 +11324,10 @@ static int decode_iso2_EMAIDType(exi_bitstream_t* stream, struct iso2_EMAIDType*
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 3;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 3;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -11330,8 +11540,11 @@ static int decode_iso2_AuthorizationReqType(exi_bitstream_t* stream, struct iso2
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    AuthorizationReqType->Id_isUsed = 1u;
-                    grammar_id = 198;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        AuthorizationReqType->Id_isUsed = 1u;
+                        grammar_id = 198;
+                    }
                     break;
                 case 1:
                     // Event: START (GenChallenge, genChallengeType (base64Binary)); next=3
@@ -11847,7 +12060,10 @@ static int decode_iso2_CertificateInstallationReqType(exi_bitstream_t* stream, s
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 206;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 206;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -12179,7 +12395,10 @@ static int decode_iso2_CertificateUpdateReqType(exi_bitstream_t* stream, struct 
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    grammar_id = 215;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        grammar_id = 215;
+                    }
                     break;
                 default:
                     error = EXI_ERROR__UNKNOWN_EVENT_CODE;
@@ -15028,8 +15247,11 @@ static int decode_iso2_MeteringReceiptReqType(exi_bitstream_t* stream, struct is
                             error = EXI_ERROR__STRINGVALUES_NOT_SUPPORTED;
                         }
                     }
-                    MeteringReceiptReqType->Id_isUsed = 1u;
-                    grammar_id = 264;
+                    if (error == EXI_ERROR__NO_ERROR)
+                    {
+                        MeteringReceiptReqType->Id_isUsed = 1u;
+                        grammar_id = 264;
+                    }
                     break;
                 case 1:
                     // Event: START (SessionID, sessionIDType (hexBinary)); next=265

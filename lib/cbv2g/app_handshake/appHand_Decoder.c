@@ -320,7 +320,11 @@ static int decode_appHand_supportedAppProtocolReq(exi_bitstream_t* stream, struc
                     // decode: element array
                     if (supportedAppProtocolReq->AppProtocol.arrayLen < appHand_AppProtocolType_5_ARRAY_SIZE)
                     {
-                        error = decode_appHand_AppProtocolType(stream, &supportedAppProtocolReq->AppProtocol.array[supportedAppProtocolReq->AppProtocol.arrayLen++]);
+                        error = decode_appHand_AppProtocolType(stream, &supportedAppProtocolReq->AppProtocol.array[supportedAppProtocolReq->AppProtocol.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            supportedAppProtocolReq->AppProtocol.arrayLen++;
+                        }
                     }
                     else
                     {
@@ -347,7 +351,11 @@ static int decode_appHand_supportedAppProtocolReq(exi_bitstream_t* stream, struc
                     // decode: element array
                     if (supportedAppProtocolReq->AppProtocol.arrayLen < appHand_AppProtocolType_5_ARRAY_SIZE)
                     {
-                        error = decode_appHand_AppProtocolType(stream, &supportedAppProtocolReq->AppProtocol.array[supportedAppProtocolReq->AppProtocol.arrayLen++]);
+                        error = decode_appHand_AppProtocolType(stream, &supportedAppProtocolReq->AppProtocol.array[supportedAppProtocolReq->AppProtocol.arrayLen]);
+                        if (error == EXI_ERROR__NO_ERROR)
+                        {
+                            supportedAppProtocolReq->AppProtocol.arrayLen++;
+                        }
                     }
                     else
                     {
